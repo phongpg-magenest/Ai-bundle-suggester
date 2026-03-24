@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 1540" style="background:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- HEADER -->
+<text x="340" y="20" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1814">AI Recommendation + AI Bundle Suggester — Full Flow</text>
+<text x="340" y="36" text-anchor="middle" font-size="12" fill="#8A867C">High-level · Toàn bộ user journey · 2 AI engine</text>
+
+<!-- LEGEND -->
+<rect x="40" y="46" width="600" height="30" rx="6" fill="#F5F3EE" stroke="#E2DDD5" stroke-width="0.5"/>
+<rect x="56" y="56" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="72" y="63" font-size="11" fill="#555">User action</text>
+<rect x="160" y="56" width="10" height="10" rx="2" fill="#534AB7" opacity="0.5" stroke="#534AB7" stroke-width="0.5"/>
+<text x="176" y="63" font-size="11" fill="#555">Screen / UI</text>
+<rect x="270" y="56" width="10" height="10" rx="2" fill="#185FA5" opacity="0.5" stroke="#185FA5" stroke-width="0.5"/>
+<text x="286" y="63" font-size="11" fill="#555">AI Recommendation</text>
+<rect x="420" y="56" width="10" height="10" rx="2" fill="#0F6E56" opacity="0.5" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="436" y="63" font-size="11" fill="#555">AI Bundle Suggester</text>
+<rect x="560" y="56" width="10" height="10" rx="2" fill="#BA7517" opacity="0.5" stroke="#BA7517" stroke-width="0.5"/>
+<text x="576" y="63" font-size="11" fill="#555">Decision</text>
+
+<!-- PHASE 1 -->
+<rect x="40" y="90" width="600" height="18" rx="4" fill="#F5F3EE" stroke="#E2DDD5" stroke-width="0.5"/>
+<text x="340" y="101" text-anchor="middle" font-size="11" fill="#8A867C">PHASE 1 — SETUP</text>
+
+<rect x="230" y="118" width="220" height="36" rx="18" fill="#EAF3EC" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="340" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">User truy cập cửa hàng</text>
+<line x1="340" y1="154" x2="340" y2="174" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<polygon points="340,178 420,204 340,230 260,204" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+<text x="340" y="207" text-anchor="middle" font-size="11" fill="#633806">Đã đăng nhập?</text>
+
+<line x1="260" y1="204" x2="130" y2="204" stroke="#D97706" stroke-width="1" marker-end="url(#arr)"/>
+<text x="194" y="196" text-anchor="middle" font-size="11" fill="#854F0B">Không</text>
+<rect x="60" y="186" width="70" height="36" rx="6" fill="#F5F3EE" stroke="#888" stroke-width="0.5"/>
+<text x="95" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#444">Anon</text>
+
+<line x1="420" y1="204" x2="550" y2="204" stroke="#D97706" stroke-width="1" marker-end="url(#arr)"/>
+<text x="486" y="196" text-anchor="middle" font-size="11" fill="#854F0B">Có</text>
+<rect x="550" y="186" width="70" height="36" rx="6" fill="#EAF3EC" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="585" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">Ident</text>
+
+<line x1="95" y1="222" x2="95" y2="248" stroke="#888" stroke-width="1"/>
+<line x1="585" y1="222" x2="585" y2="248" stroke="#888" stroke-width="1"/>
+<line x1="95" y1="248" x2="585" y2="248" stroke="#888" stroke-width="1"/>
+<line x1="200" y1="248" x2="200" y2="268" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="480" y1="248" x2="480" y2="268" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<rect x="60" y="272" width="280" height="36" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="200" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#0C447C">AI Rec khởi tạo</text>
+<text x="200" y="300" text-anchor="middle" font-size="11" fill="#185FA5">Anon: Top bán chạy · Ident: history + Weighted</text>
+
+<rect x="360" y="272" width="260" height="36" rx="6" fill="#EAF3EC" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="490" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">AI Bundle pre-load</text>
+<text x="490" y="300" text-anchor="middle" font-size="11" fill="#0F6E56">Catalogue sẵn sàng · Chờ trigger</text>
+
+<line x1="120" y1="308" x2="120" y2="328" stroke="#888" stroke-width="1"/>
+<line x1="560" y1="308" x2="560" y2="328" stroke="#888" stroke-width="1"/>
+<line x1="120" y1="328" x2="560" y2="328" stroke="#888" stroke-width="1"/>
+<line x1="340" y1="328" x2="340" y2="348" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<!-- PHASE 2 -->
+<rect x="40" y="352" width="600" height="18" rx="4" fill="#F5F3EE" stroke="#E2DDD5" stroke-width="0.5"/>
+<text x="340" y="363" text-anchor="middle" font-size="11" fill="#8A867C">PHASE 2 — HOMEPAGE</text>
+
+<rect x="100" y="380" width="480" height="48" rx="8" fill="#F3E8FF" stroke="#6D28D9" stroke-width="0.5"/>
+<text x="340" y="398" text-anchor="middle" font-size="13" font-weight="600" fill="#26215C">Homepage</text>
+<text x="340" y="416" text-anchor="middle" font-size="11" fill="#534AB7">Hero · AI Rec widget (4 card) · Catalog đầy đủ · Filter danh mục</text>
+
+<line x1="340" y1="428" x2="340" y2="448" stroke="#888" stroke-width="1"/>
+<line x1="180" y1="448" x2="500" y2="448" stroke="#888" stroke-width="1"/>
+<line x1="200" y1="448" x2="200" y2="468" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="480" y1="448" x2="480" y2="468" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+<text x="168" y="446" text-anchor="middle" font-size="10" fill="#8A867C">Bấm ATC trên card</text>
+<text x="438" y="446" text-anchor="middle" font-size="10" fill="#8A867C">Bấm vào card SP</text>
+
+<rect x="60" y="472" width="280" height="48" rx="8" fill="#F5F3EE" stroke="#888" stroke-width="0.5"/>
+<text x="200" y="490" text-anchor="middle" font-size="13" font-weight="600" fill="#444">Thêm vào giỏ trực tiếp</text>
+<text x="200" y="508" text-anchor="middle" font-size="11" fill="#666">Không qua Bundle · Badge · Toast</text>
+
+<rect x="360" y="472" width="260" height="48" rx="8" fill="#F3E8FF" stroke="#6D28D9" stroke-width="0.5"/>
+<text x="490" y="490" text-anchor="middle" font-size="13" font-weight="600" fill="#26215C">Mở PDP</text>
+<text x="490" y="508" text-anchor="middle" font-size="11" fill="#534AB7">Truyền Product_ID + Category</text>
+
+<line x1="490" y1="520" x2="490" y2="548" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<!-- PHASE 3 -->
+<rect x="40" y="552" width="600" height="18" rx="4" fill="#F5F3EE" stroke="#E2DDD5" stroke-width="0.5"/>
+<text x="340" y="563" text-anchor="middle" font-size="11" fill="#8A867C">PHASE 3 — TRANG SẢN PHẨM (PDP) · 2 AI chạy song song</text>
+
+<rect x="260" y="580" width="420" height="36" rx="8" fill="#F3E8FF" stroke="#6D28D9" stroke-width="0.5"/>
+<text x="470" y="592" text-anchor="middle" font-size="13" font-weight="600" fill="#26215C">Render PDP</text>
+<text x="470" y="608" text-anchor="middle" font-size="11" fill="#534AB7">Ảnh · Tên · Giá · Size · Mô tả · Nút ATC</text>
+
+<line x1="470" y1="616" x2="470" y2="636" stroke="#888" stroke-width="1"/>
+<line x1="360" y1="636" x2="580" y2="636" stroke="#888" stroke-width="1"/>
+<line x1="370" y1="636" x2="370" y2="656" stroke="#185FA5" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="570" y1="636" x2="570" y2="656" stroke="#1D9E75" stroke-width="1" marker-end="url(#arr)"/>
+<text x="370" y="648" text-anchor="middle" font-size="10" fill="#185FA5">AI Rec</text>
+<text x="570" y="648" text-anchor="middle" font-size="10" fill="#0F6E56">AI Bundle</text>
+
+<rect x="260" y="660" width="200" height="60" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="360" y="678" text-anchor="middle" font-size="13" font-weight="600" fill="#0C447C">AI Recommendation</text>
+<text x="360" y="696" text-anchor="middle" font-size="11" fill="#185FA5">4 card · Lý do · Viền xanh</text>
+<text x="360" y="710" text-anchor="middle" font-size="11" fill="#185FA5">(Ident: slot 2&amp;4 = lịch sử)</text>
+
+<rect x="480" y="660" width="200" height="60" rx="8" fill="#EAF3EC" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="580" y="678" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">AI Bundle widget</text>
+<text x="580" y="696" text-anchor="middle" font-size="11" fill="#0F6E56">3 card viền tím</text>
+<text x="580" y="710" text-anchor="middle" font-size="11" fill="#0F6E56">Chỉ xem · Không ATC</text>
+
+<text x="470" y="738" text-anchor="middle" font-size="11" fill="#8A867C">↻ Click card trong widget → mở PDP mới (lặp lại Phase 3)</text>
+
+<line x1="470" y1="748" x2="470" y2="770" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+<rect x="280" y="774" width="380" height="36" rx="18" fill="#EAF3EC" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="470" y="796" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">Bấm "Thêm vào giỏ hàng"</text>
+<line x1="470" y1="810" x2="470" y2="838" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<!-- PHASE 4 -->
+<rect x="40" y="842" width="600" height="18" rx="4" fill="#F5F3EE" stroke="#E2DDD5" stroke-width="0.5"/>
+<text x="340" y="853" text-anchor="middle" font-size="11" fill="#8A867C">PHASE 4 — GIỎ HÀNG + LLM BUNDLE</text>
+
+<rect x="260" y="870" width="420" height="48" rx="8" fill="#F5F3EE" stroke="#888" stroke-width="0.5"/>
+<text x="470" y="888" text-anchor="middle" font-size="13" font-weight="600" fill="#444">SP chính vào giỏ ngay</text>
+<text x="470" y="906" text-anchor="middle" font-size="11" fill="#666">Badge +1 · Toast · Không popup Bundle</text>
+
+<line x1="200" y1="520" x2="200" y2="926" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="200" y1="926" x2="258" y2="926" stroke="#888" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+<line x1="470" y1="918" x2="470" y2="950" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+<text x="470" y="944" text-anchor="middle" font-size="11" fill="#8A867C">User chủ động bấm icon giỏ hàng</text>
+<line x1="470" y1="950" x2="470" y2="970" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<rect x="260" y="974" width="420" height="48" rx="8" fill="#F3E8FF" stroke="#6D28D9" stroke-width="0.5"/>
+<text x="470" y="992" text-anchor="middle" font-size="13" font-weight="600" fill="#26215C">Màn hình Giỏ hàng</text>
+<text x="470" y="1010" text-anchor="middle" font-size="11" fill="#534AB7">Danh sách SP · Tạm tính · Phí ship ≥500k → miễn phí</text>
+
+<line x1="470" y1="1022" x2="470" y2="1042" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<rect x="260" y="1046" width="420" height="48" rx="8" fill="#EAF3EC" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="470" y="1064" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">LLM Bundle gọi realtime</text>
+<text x="470" y="1082" text-anchor="middle" font-size="11" fill="#0F6E56">Anthropic API · 3 card gợi ý · Nút + Thêm từng card</text>
+
+<line x1="470" y1="1094" x2="470" y2="1122" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="470" y1="1118" x2="340" y2="1118" stroke="#888" stroke-width="1"/>
+<line x1="340" y1="1118" x2="340" y2="1140" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+
+<!-- PHASE 5 -->
+<rect x="40" y="1128" width="600" height="18" rx="4" fill="#F5F3EE" stroke="#E2DDD5" stroke-width="0.5"/>
+<text x="340" y="1139" text-anchor="middle" font-size="11" fill="#8A867C">PHASE 5 — CHECKOUT</text>
+
+<rect x="230" y="1154" width="220" height="36" rx="18" fill="#EAF3EC" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="340" y="1176" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">Tiến hành thanh toán</text>
+
+<!-- SUMMARY -->
+<rect x="40" y="1214" width="600" height="120" rx="8" fill="#F5F3EE" stroke="#E2DDD5" stroke-width="0.5"/>
+<text x="340" y="1236" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1814">2 điểm phân biệt cốt lõi</text>
+<line x1="56" y1="1246" x2="624" y2="1246" stroke="#E2DDD5" stroke-width="0.5"/>
+<rect x="56" y="1258" width="10" height="10" rx="2" fill="#185FA5" opacity="0.5" stroke="#185FA5" stroke-width="0.5"/>
+<text x="72" y="1265" font-size="11" fill="#555">AI Recommendation — gợi ý sản phẩm cùng loại · Embedding Similarity · Khác nhau theo Anon/Ident và Homepage/PDP</text>
+<rect x="56" y="1282" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.5" stroke="#1D9E75" stroke-width="0.5"/>
+<text x="72" y="1289" font-size="11" fill="#555">AI Bundle Suggester — gợi ý phối hợp · LLM · Không phân biệt user · Chỉ từ PDP và Cart</text>
+<line x1="56" y1="1302" x2="624" y2="1302" stroke="#E2DDD5" stroke-width="0.5"/>
+<text x="340" y="1320" text-anchor="middle" font-size="11" fill="#8A867C">ATC từ catalog → thêm thẳng. ATC từ PDP → LLM Bundle hiện trong Cart.</text>
+</svg>

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI — Dev Prototype v2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F0EDE8;--surface:#fff;--border:#E2DDD5;--text:#1A1814;--muted:#8A867C;
+  --green:#1A5C3A;--gl:#EAF3EC;--gm:#2D7A52;--gb:#B8D9C4;
+  --amber:#B45309;--al:#FEF3C7;--ab:#FDE68A;
+  --purple:#6D28D9;--pl:#F3E8FF;--pb:#C4B5FD;--pm:#7C3AED;
+  --blue:#185FA5;--bl:#E6F1FB;--bb:#B5D4F4;
+  --star:#D97706;--red:#E24B4A;
+  --font:'DM Sans',sans-serif;--serif:'DM Serif Display',serif;
+  --r:10px;--sh:0 2px 12px rgba(0,0,0,.07);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--surface);border-bottom:.5px solid var(--border);padding:0 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;height:50px}
+.t-logo{font-family:var(--serif);font-size:17px}
+.t-env{display:flex;align-items:center;gap:6px;margin-left:10px}
+.t-badge{font-size:9px;font-weight:600;padding:2px 8px;border-radius:8px;border:.5px solid;letter-spacing:.3px}
+.tb-green{background:var(--gl);color:var(--green);border-color:var(--gb)}
+.tb-purple{background:var(--pl);color:var(--purple);border-color:var(--pb)}
+
+.topbar-right{display:flex;align-items:center;gap:8px}
+
+
+
+.dev-toggle svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.5}
+.cart-nav-icon{position:relative;width:28px;height:28px;border-radius:7px;border:.5px solid var(--border);background:#F5F3EE;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.cart-nav-icon svg{width:13px;height:13px;stroke:#666;fill:none;stroke-width:1.5}
+.cart-badge{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;border-radius:8px;background:var(--purple);color:#fff;font-size:8px;font-weight:600;display:none;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid var(--surface)}
+.cart-badge.show{display:flex}
+@keyframes bounce{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}70%{transform:scale(.92)}}
+.cart-bounce{animation:bounce .38s ease}
+
+
+
+/* ── SETUP ── */
+.setup{max-width:780px;margin:0 auto;padding:28px 20px 0}
+.setup-title{font-size:19px;font-weight:500;margin-bottom:3px}
+.setup-sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.sc{background:var(--surface);border-radius:var(--r);border:1.5px solid var(--border);padding:15px;cursor:pointer;transition:all .2s;position:relative}
+.sc:hover{border-color:#aaa}
+.sc.sa{border-color:#888;background:#F7F5F0}
+.sc.si{border-color:var(--green);background:var(--gl)}
+.sc-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:#F0EDE6}
+.sc.si .sc-icon{background:var(--gl)}
+.sc h3{font-size:13px;font-weight:500;margin-bottom:2px}
+.sc p{font-size:11px;color:var(--muted);line-height:1.5}
+.ck{position:absolute;top:10px;right:10px;width:17px;height:17px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:9px}
+.ck-g{background:var(--green);color:#fff}.ck-gray{background:#888;color:#fff}
+.sc.sa .ck,.sc.si .ck{display:flex}
+.run-btn{width:100%;padding:12px;border-radius:var(--r);border:none;background:var(--text);color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s}
+.run-btn:hover{background:#2D2920}
+.run-btn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.5}
+
+/* ── PROCESSING ── */
+.processing{display:none;max-width:520px;margin:0 auto;padding:44px 20px;text-align:center}
+.processing.show{display:block}
+.proc-icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gl) 50%,var(--pl) 50%);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proc-spinner{animation:spin 1.2s linear infinite}
+.proc-title{font-size:16px;font-weight:500;margin-bottom:4px}
+.proc-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.proc-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.proc-box{background:var(--surface);border-radius:var(--r);border:.5px solid var(--border);padding:12px}
+.proc-box-title{font-size:11px;font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.proc-step{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);padding:2px 0;transition:all .4s}
+.proc-step.done{color:var(--green)}.proc-step.done-p{color:var(--purple)}.proc-step.running{color:var(--text);font-weight:500}
+.pdot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .4s}
+.proc-step.done .pdot{background:var(--green);border-color:var(--green);color:#fff}
+.proc-step.done-p .pdot{background:var(--purple);border-color:var(--purple);color:#fff}
+.proc-step.running .pdot{background:var(--bl);border-color:var(--blue);color:var(--blue)}
+.proc-bar-wrap{height:3px;background:#E8E4DC;border-radius:2px;overflow:hidden}
+.proc-bar{height:100%;background:linear-gradient(90deg,var(--green),var(--purple));width:0;transition:width .5s}
+
+/* ── RESULT ── */
+.result{display:none}.result.show{display:block}
+.result-wrap{max-width:960px;margin:0 auto;padding:16px 20px}
+.result-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.result-hd h2{font-size:14px;font-weight:500}
+.reset-btn{padding:7px 16px;border-radius:7px;border:.5px solid var(--border);background:var(--surface);font-size:11px;color:var(--text);cursor:pointer;font-family:var(--font)}
+.flow-badge{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;font-size:10px;font-weight:500;border:.5px solid}
+.fb-anon{background:#F5F3EE;color:#6B6860;border-color:#D8D4CB}
+.fb-ident{background:var(--gl);color:var(--green);border-color:var(--gb)}
+.fb-dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+
+/* ── BROWSER ── */
+.browser{background:#EDEAE3;border-radius:12px;padding:9px;border:.5px solid var(--border);box-shadow:var(--sh)}
+.bbar{background:#F5F3EE;border-radius:7px;padding:5px 10px;display:flex;align-items:center;gap:8px;margin-bottom:8px;border:.5px solid var(--border)}
+.bdots{display:flex;gap:4px}
+.bdot{width:7px;height:7px;border-radius:50%}
+.burl{flex:1;background:var(--surface);border:.5px solid var(--border);border-radius:4px;padding:3px 8px;font-size:10px;color:var(--muted)}
+.snav{background:var(--surface);padding:9px 16px;display:flex;align-items:center;justify-content:space-between;border-radius:7px 7px 0 0;border-bottom:.5px solid var(--border)}
+.slogo{font-family:var(--serif);font-size:15px}
+.slinks{display:flex;gap:14px;font-size:10px;color:var(--muted)}
+.sicons{display:flex;gap:5px}
+.si-btn{width:24px;height:24px;border-radius:6px;border:.5px solid var(--border);background:#F5F3EE;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.si-btn svg{width:11px;height:11px;stroke:#666;fill:none;stroke-width:1.5}
+.si-btn.g{background:var(--gl);border-color:var(--gb)}
+.si-btn.g svg{stroke:var(--green)}
+.si-badge{position:absolute;top:-4px;right:-4px;min-width:13px;height:13px;border-radius:7px;background:var(--purple);color:#fff;font-size:7px;font-weight:600;display:none;align-items:center;justify-content:center;padding:0 2px;border:1px solid var(--surface)}
+.si-badge.show{display:flex}
+.pbody{background:var(--surface);border-radius:0 0 7px 7px;padding:14px;display:flex;flex-direction:column;gap:14px}
+
+/* ── HERO ── */
+.hero-wrap{position:relative;border-radius:var(--r);overflow:hidden;height:220px}
+.hero-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:20px}
+
+/* ── CATALOG ── */
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.cat-chip{padding:5px 12px;border-radius:12px;font-size:10px;font-weight:500;border:.5px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .15s}
+.cat-chip.on{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* ── PRODUCT CARD ── */
+.pcard{background:var(--surface);border-radius:var(--r);border:.5px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.pcard.hl{border:1.5px solid var(--gb);box-shadow:0 0 0 1px var(--gb)}
+.pcard.hl-p{border:1.5px solid var(--pb);box-shadow:0 0 0 1px var(--pb)}
+.pcard-img{height:140px;position:relative;overflow:hidden;background:#EDE9E0}
+.pcard-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard.hl .pcard-img{background:#D4EAD8}
+.pcard.hl-p .pcard-img{background:#EDE9FE}
+.pbadge{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:9px;font-size:8px;font-weight:600}
+.pb-new{background:var(--gl);color:var(--green)}
+.pb-sale{background:var(--al);color:var(--amber)}
+.pb-hot{background:#F3F0FF;color:#5B4FCF}
+.pcard-body{padding:8px 10px 10px}
+.pcard-cat{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.pcard-name{font-size:11px;font-weight:500;line-height:1.3;margin-bottom:3px}
+.pcard-price{font-size:12px;font-weight:600}
+.pcard-price s{font-size:9px;color:var(--muted);font-weight:400;margin-left:3px}
+.pcard-stars{font-size:9px;color:var(--star);margin-top:2px}
+.pcard-tag{font-size:8px;padding:2px 6px;border-radius:4px;margin-top:3px;display:inline-block;line-height:1.4}
+.ptag-g{color:var(--gm);background:var(--gl)}
+.ptag-p{color:var(--pm);background:var(--pl)}
+.ptag-hot{color:var(--amber);background:var(--al)}
+.pcard-add{width:100%;padding:6px;border:none;border-top:.5px solid var(--border);background:var(--surface);font-size:10px;font-weight:500;color:var(--text);cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:4px;transition:all .2s}
+.pcard-add:hover{background:var(--bg)}
+.pcard-add.added{background:var(--gl);color:var(--green)}
+.pcard-add svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* ── REC WIDGET ── */
+.rec-widget{background:var(--surface);border:1.5px solid var(--gb);border-radius:var(--r);padding:12px 14px;margin-bottom:18px;position:relative}
+.rec-widget::before{content:'AI POWERED';position:absolute;top:-9px;left:13px;background:var(--green);color:#fff;font-size:8px;font-weight:700;padding:2px 9px;border-radius:8px;letter-spacing:.7px}
+.rec-widget-p{border-color:var(--pb)}
+.rec-widget-p::before{content:'AI POWERED';background:var(--purple)}
+.rec-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rec-cards.c3{grid-template-columns:repeat(3,1fr)}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+.sec-title{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.sec-all{font-size:10px;color:var(--muted);cursor:pointer}
+.ai-badge{font-size:8px;font-weight:600;padding:2px 7px;border-radius:7px;background:var(--gl);color:var(--green);border:.5px solid var(--gb)}
+.bundle-badge{font-size:8px;font-weight:600;padding:2px 7px;border-radius:7px;background:var(--pl);color:var(--purple);border:.5px solid var(--pb)}
+.hot-badge{font-size:8px;font-weight:600;padding:2px 7px;border-radius:7px;background:var(--al);color:var(--amber);border:.5px solid var(--ab)}
+.wctx{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:7px;font-size:10px;color:var(--muted);background:#F7F5F0;margin-bottom:8px}
+.wctx-g{background:var(--gl)}
+.wctx-p{background:var(--pl)}
+.wctx-dot{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.legend{font-size:9px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:6px}
+.ln-g{width:9px;height:9px;border-radius:2px;border:1px solid var(--gb);background:var(--gl);flex-shrink:0}
+
+/* ── PDP ── */
+.pdp-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:250;overflow-y:auto}
+.pdp-screen.open{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.pdp-inner{animation:slideIn .25s ease;max-width:900px;margin:0 auto;padding:0 0 60px}
+.pdp-topbar{background:var(--surface);border-bottom:.5px solid var(--border);padding:0 18px;display:flex;align-items:center;gap:10px;height:48px;position:sticky;top:0;z-index:260}
+.pdp-back{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);cursor:pointer;transition:color .15s}
+.pdp-back:hover{color:var(--text)}
+.pdp-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
+.pdp-breadcrumb{font-size:10px;color:var(--muted)}
+.pdp-breadcrumb span{color:var(--text)}
+.pdp-content{padding:14px 18px}
+.pdp-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.pdp-main-img{height:260px;border-radius:var(--r);overflow:hidden;border:.5px solid var(--border)}
+.pdp-main-img img{width:100%;height:100%;object-fit:cover}
+.pdp-thumbs{display:flex;gap:5px;margin-top:7px}
+.pdp-thumb{width:46px;height:46px;border-radius:6px;overflow:hidden;border:.5px solid var(--border);cursor:pointer}
+.pdp-thumb img{width:100%;height:100%;object-fit:cover}
+.pdp-info{display:flex;flex-direction:column;gap:9px}
+.pdp-brand{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.pdp-name{font-family:var(--serif);font-size:20px;line-height:1.2}
+.pdp-price{font-size:17px;font-weight:600}
+.pdp-price s{font-size:12px;color:var(--muted);font-weight:400;margin-left:5px}
+.pdp-div{height:.5px;background:var(--border)}
+.pdp-sz-lbl{font-size:10px;font-weight:500}
+.szrow{display:flex;gap:4px}
+.sz{width:32px;height:32px;border-radius:6px;border:.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);cursor:pointer;transition:all .15s}
+.sz:hover{border-color:var(--text);color:var(--text)}
+.sz.on{background:var(--text);color:#fff;border-color:var(--text)}
+.sz.no{color:var(--border);cursor:default}
+.pdp-attrs{font-size:10px;color:var(--muted);line-height:1.7}
+.pdp-desc{font-size:11px;color:var(--muted);line-height:1.6}
+.btn-cart{flex:1;padding:10px;border-radius:7px;border:none;background:var(--text);color:#fff;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font);transition:background .2s}
+.btn-cart:hover{background:#2D2920}
+.btn-wish{width:38px;height:38px;border-radius:7px;border:.5px solid var(--border);background:var(--surface);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.widget-sep{height:.5px;background:var(--border)}
+
+/* ── REC CARD (trong widget) ── */
+.rcard{background:var(--surface);border-radius:var(--r);border:.5px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .2s;animation:fadeUp .3s ease both}
+.rcard:hover{transform:translateY(-2px)}
+.rcard.hl{border:1.5px solid var(--gb)}
+.rcard.hl-p{border:1.5px solid var(--pb)}
+.rcard-img{height:100px;overflow:hidden;background:#EDE9E0}
+.rcard-img img{width:100%;height:100%;object-fit:cover}
+.rcard.hl .rcard-img{background:#D4EAD8}
+.rcard.hl-p .rcard-img{background:#EDE9FE}
+.rcard-body{padding:7px 8px 8px}
+.rcard-cat{font-size:7px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-bottom:1px}
+.rcard-name{font-size:10px;font-weight:500;line-height:1.3;margin-bottom:2px}
+.rcard-price{font-size:10px;font-weight:600}
+.rcard-tag{font-size:7px;padding:1px 5px;border-radius:3px;margin-top:3px;display:inline-block;line-height:1.4}
+
+/* ── CART ── */
+.cart-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;overflow-y:auto}
+.cart-screen.open{display:block}
+.cart-inner{animation:slideIn .25s ease;max-width:620px;margin:0 auto;padding:0 0 60px}
+.cart-topbar{background:var(--surface);border-bottom:.5px solid var(--border);padding:0 18px;display:flex;align-items:center;justify-content:space-between;height:48px;position:sticky;top:0;z-index:10}
+.cart-back{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);cursor:pointer}
+.cart-back svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5}
+.cart-title{font-size:13px;font-weight:500}
+.cart-cnt{font-size:9px;padding:2px 7px;border-radius:7px;background:var(--pl);color:var(--purple);border:.5px solid var(--pb)}
+.cart-sec{padding:12px 18px}
+.cart-sec-title{font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px;padding-bottom:6px;border-bottom:.5px solid var(--border)}
+.cart-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:.5px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.ci-img{width:52px;height:52px;border-radius:7px;overflow:hidden;flex-shrink:0;border:.5px solid var(--border)}
+.ci-img img{width:100%;height:100%;object-fit:cover}
+.ci-info{flex:1}
+.ci-cat{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-bottom:1px}
+.ci-name{font-size:11px;font-weight:500;margin-bottom:2px}
+.ci-detail{font-size:9px;color:var(--muted)}
+.ci-ztag{display:inline-flex;align-items:center;gap:3px;font-size:8px;background:var(--pl);color:var(--purple);padding:1px 5px;border-radius:6px;margin-top:2px}
+.ci-price{font-size:12px;font-weight:600;flex-shrink:0}
+.ci-rm{font-size:17px;color:var(--muted);cursor:pointer;padding:0 3px;flex-shrink:0;line-height:1}
+.ci-rm:hover{color:var(--red)}
+.cart-summary-box{background:var(--surface);border-radius:var(--r);border:.5px solid var(--border);padding:13px}
+.cs-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px;color:var(--muted)}
+.cs-row.total{font-size:13px;font-weight:600;color:var(--text);border-top:.5px solid var(--border);padding-top:9px;margin-top:3px;margin-bottom:0}
+.checkout-btn{width:100%;padding:11px;border-radius:7px;border:none;background:var(--text);color:#fff;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font);margin-top:11px}
+.ship-note{font-size:9px;text-align:center;margin-top:6px}
+
+/* ── BUNDLE IN CART ── */
+.cart-bundle-list{display:flex;flex-direction:column;gap:7px}
+.cart-bundle-card{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--pl);border-radius:var(--r);border:.5px solid var(--pb)}
+.cbi-img{width:46px;height:46px;border-radius:6px;overflow:hidden;flex-shrink:0;border:.5px solid var(--pb)}
+.cbi-img img{width:100%;height:100%;object-fit:cover}
+.cbi-info{flex:1;min-width:0}
+.cbi-cat{font-size:7px;color:var(--pm);text-transform:uppercase;letter-spacing:.3px;margin-bottom:1px}
+.cbi-name{font-size:10px;font-weight:500;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbi-price{font-size:11px;font-weight:600;color:var(--text)}
+.cbi-reason{font-size:8px;color:var(--pm);margin-top:1px}
+.cbi-add{flex-shrink:0;display:flex;align-items:center;gap:3px;padding:5px 10px;border-radius:6px;border:1.5px solid var(--purple);background:#fff;color:var(--purple);font-size:10px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .2s;white-space:nowrap}
+.cbi-add:hover{background:var(--purple);color:#fff}
+.cbi-add.added{background:var(--gl)!important;color:var(--green)!important;border-color:var(--gb)!important;cursor:default}
+.cbi-add svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2}
+.cart-bundle-thinking{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--pl);border-radius:var(--r);border:.5px solid var(--pb);font-size:10px;color:var(--purple)}
+.llm-spin{width:13px;height:13px;border:2px solid var(--pb);border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:#1A1814;color:#fff;padding:8px 16px;border-radius:7px;font-size:11px;z-index:999;transition:transform .3s;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center">
+    <div class="t-logo">ZARA</div>
+    <div class="t-env">
+      <span class="t-badge tb-green">Style Match</span>
+      <span class="t-badge tb-purple">AI Bundle Suggester</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="cart-nav-icon" onclick="openCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-badge" id="g-badge">0</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SETUP ══ -->
+<div class="setup" id="screen-setup">
+  <div class="setup-title">Thiết lập môi trường</div>
+  <div class="setup-sub">Chọn trạng thái người dùng để xem AI hoạt động khác nhau như thế nào</div>
+
+  <!-- Dev Note: Setup -->
+  
+
+  <div class="setup-grid">
+    <div class="sc sa" id="sc-anon" onclick="selState('anon')">
+      <div class="ck ck-gray" style="display:flex">✓</div>
+      <div class="sc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3>Anonymous</h3>
+      <p>Chưa đăng nhập · AI Recommendation dùng Top bán chạy + Embedding Similarity</p>
+    </div>
+    <div class="sc" id="sc-ident" onclick="selState('ident')">
+      <div class="ck ck-g">✓</div>
+      <div class="sc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A5C3A" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
+      <h3>Identified — Minh Anh</h3>
+      <p>Đã đăng nhập · 8 đơn gần nhất · Hay mua: Quần linen, Túi canvas</p>
+    </div>
+  </div>
+  <button class="run-btn" onclick="startFlow()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+    Bắt đầu →
+  </button>
+  <div style="height:32px"></div>
+</div>
+
+<!-- ══ PROCESSING ══ -->
+<div class="processing" id="screen-proc">
+  <div class="proc-icon"><svg class="proc-spinner" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A5C3A" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+  <div class="proc-title">AI đang khởi tạo</div>
+  <div class="proc-sub" id="proc-sub">Đang tải dữ liệu...</div>
+  <div class="proc-cols">
+    <div class="proc-box">
+      <div class="proc-box-title" style="color:var(--green)"><div style="width:6px;height:6px;border-radius:50%;background:var(--green)"></div>AI Recommendation</div>
+      <div id="proc-rec"></div>
+    </div>
+    <div class="proc-box">
+      <div class="proc-box-title" style="color:var(--purple)"><div style="width:6px;height:6px;border-radius:50%;background:var(--purple)"></div>AI Bundle Suggester</div>
+      <div id="proc-bundle"></div>
+    </div>
+  </div>
+  <div class="proc-bar-wrap"><div class="proc-bar" id="proc-bar"></div></div>
+</div>
+
+<!-- ══ RESULT ══ -->
+<div class="result" id="screen-result">
+  <div class="result-wrap">
+    <div class="result-hd">
+      <div style="display:flex;align-items:center;gap:8px">
+        <h2>Homepage</h2>
+        <div class="flow-badge" id="res-badge"></div>
+      </div>
+      <button class="reset-btn" onclick="resetAll()">← Đổi thiết lập</button>
+    </div>
+    <div id="homepage-content"></div>
+  </div>
+</div>
+
+<!-- ══ PDP ══ -->
+<div class="pdp-screen" id="pdp-screen">
+  <div class="pdp-inner">
+    <div class="pdp-topbar" style="z-index:260">
+      <div class="pdp-back" onclick="closePDP()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Quay lại</div>
+      <div class="pdp-breadcrumb" id="pdp-bc">Trang chủ / <span>Sản phẩm</span></div>
+      <div style="margin-left:auto;display:flex;gap:5px">
+        <div class="si-btn g" id="pdp-user" style="display:none"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="si-btn" onclick="openCart()"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="si-badge" id="pdp-badge">0</span></div>
+      </div>
+    </div>
+    <div class="pdp-content" id="pdp-content"></div>
+  </div>
+</div>
+
+<!-- ══ CART ══ -->
+<div class="cart-screen" id="cart-screen">
+  <div class="cart-inner">
+    <div class="cart-topbar">
+      <div class="cart-back" onclick="closeCart()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Tiếp tục mua sắm</div>
+      <div class="cart-title">Giỏ hàng</div>
+      <div class="cart-cnt" id="cart-cnt">0 SP</div>
+    </div>
+    <div id="cart-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+// PRODUCTS — Magento Luma real products
+// ══════════════════════════════════════════
+var MAGENTO_URL='https://cypher.izysync.com';
+var PRODUCTS = [
+  {id:'MH01',name:'Chaz Kangeroo Hoodie',cat:'Hoodies',price:1290000,priceOld:1590000,
+   img:MAGENTO_URL+'/media/catalog/product/m/h/mh01-gray_main_1.jpg',
+   badge:'Hot',bc:'pb-hot',stars:5,sold:1240,
+   desc:'Performance fleece hoodie with kangaroo pocket. Ideal for outdoor workouts.',
+   attrs:'Fleece · Gray · XS-XL',color:'gray',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['MJ06','MP03','24-MG04','MS01'],rec_ident:['MJ06','24-MB03','MP03','24-MG04'],
+   bundle:['MP03','24-MG04','24-MB03'],bundle_note:'Hoodie + Jogging Pant + Watch — your complete gym set.'},
+  {id:'MH07',name:'Hero Hoodie',cat:'Hoodies',price:1340000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/m/h/mh07-gray_main_2.jpg',
+   badge:'Mới',bc:'pb-new',stars:4,sold:680,
+   desc:'Lightweight hoodie with moisture-wicking fabric. A workout essential.',
+   attrs:'Fleece Blend · Gray · XS-XL',color:'gray',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['MP03','MSH07','24-MB03','24-MG04'],rec_ident:['MP03','MSH07','24-MB03','24-MG04'],
+   bundle:['MP03','24-MB03','24-MG04'],bundle_note:'Hero Hoodie + Jogging Pant + Backpack — the ultimate training kit.'},
+  {id:'MJ06',name:'Jupiter All-Weather Trainer',cat:'Jackets',price:1420000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/m/j/mj06-blue_main_1.jpg',
+   badge:'Mới',bc:'pb-new',stars:5,sold:870,
+   desc:'Wind & rain resistant jacket with full zip. Perfect for trail running.',
+   attrs:'Nylon · Blue · XS-XL',color:'blue',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['MP03','MSH07','MH01','MS01'],rec_ident:['MP03','24-MB03','MH01','24-MG04'],
+   bundle:['MP03','24-MB03','24-MG04'],bundle_note:'Jacket + Jogging Pant + Backpack — ready for any trail.'},
+  {id:'MS01',name:'Aero Daily Fitness Tee',cat:'Tops',price:590000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/m/s/ms01-blue_main_1.jpg',
+   badge:'Mới',bc:'pb-new',stars:4,sold:560,
+   desc:'Lightweight breathable tee for daily training sessions.',
+   attrs:'Polyester blend · Blue · XS-XL',color:'blue',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['MSH07','MP03','MH01','24-UG06'],rec_ident:['MSH07','24-MB03','MP03','24-UG06'],
+   bundle:['MSH07','24-UG06','24-MB03'],bundle_note:'Tee + Shorts + Water Bottle — your daily workout kit.'},
+  {id:'MT07',name:'Argus All-Weather Tank',cat:'Tops',price:550000,priceOld:690000,
+   img:MAGENTO_URL+'/media/catalog/product/m/t/mt07-gray_main_1.jpg',
+   badge:'Sale',bc:'pb-sale',stars:4,sold:430,
+   desc:'Moisture-wicking tank for intense training. Stays dry under pressure.',
+   attrs:'CoolTech · Gray · XS-XL',color:'gray',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['MSH07','MP03','24-UG06','MS01'],rec_ident:['MSH07','24-MB03','24-UG06','MS01'],
+   bundle:['MSH07','24-UG06','24-MG04'],bundle_note:'Tank + Shorts + Watch — look sharp at the gym.'},
+  {id:'MP03',name:'Geo Insulated Jogging Pant',cat:'Bottoms',price:1270000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/m/p/mp03-black_main_1.jpg',
+   badge:'Hot',bc:'pb-hot',stars:5,sold:980,
+   desc:'Insulated jogger with tapered leg. Warm yet flexible for outdoor runs.',
+   attrs:'Insulated Fleece · Black · 28-36',color:'black',
+   sizes:['28','30','32','34','36'],noSize:[],
+   rec_anon:['MH01','MJ06','MS01','24-UG06'],rec_ident:['MH01','MJ06','24-MB03','24-MG04'],
+   bundle:['MH01','24-MG04','24-UG06'],bundle_note:'Pant + Hoodie + Watch — complete cold-weather workout set.'},
+  {id:'MSH07',name:'Rapha Sports Short',cat:'Bottoms',price:870000,priceOld:1090000,
+   img:MAGENTO_URL+'/media/catalog/product/m/s/msh07-black_main_1.jpg',
+   badge:'Sale',bc:'pb-sale',stars:4,sold:720,
+   desc:'Lightweight performance short with inner liner. Great for running & gym.',
+   attrs:'Stretch Woven · Black · 28-40',color:'black',
+   sizes:['28','30','32','34','36','38','40'],noSize:[],
+   rec_anon:['MS01','MT07','24-UG06','MH01'],rec_ident:['MS01','MT07','24-MB03','24-UG06'],
+   bundle:['MS01','24-UG06','24-MG04'],bundle_note:'Shorts + Tee + Water Bottle — the perfect run kit.'},
+  {id:'WH01',name:'Mona Pullover Hoodie',cat:'Hoodies',price:1400000,priceOld:1750000,
+   img:MAGENTO_URL+'/media/catalog/product/w/h/wh01-green_main_1.jpg',
+   badge:'Sale',bc:'pb-sale',stars:5,sold:1100,
+   desc:'Cozy pullover hoodie with thumbhole cuffs. Perfect for yoga and studio workouts.',
+   attrs:'Fleece · Green · XS-XL',color:'green',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['WJ01','WS04','24-MB03','24-MG04'],rec_ident:['WJ01','WS04','24-MB03','24-MG04'],
+   bundle:['WS04','24-MB03','24-MG04'],bundle_note:'Hoodie + Tee + Backpack — your studio-to-street look.'},
+  {id:'WJ01',name:'Stellar Solar Jacket',cat:'Jackets',price:1860000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/w/j/wj01-red_main_1.jpg',
+   badge:'Mới',bc:'pb-new',stars:5,sold:490,
+   desc:'Lightweight solar-reflective jacket. Sun protection for outdoor adventures.',
+   attrs:'Solar-Reflect · Red · XS-XL',color:'red',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['WH01','WS04','24-MB03','24-MG04'],rec_ident:['WH01','WS04','24-MB03','24-MG04'],
+   bundle:['WS04','24-MB03','24-MG04'],bundle_note:'Jacket + Tee + Backpack — ready for any adventure.'},
+  {id:'WS04',name:'Layla Tee',cat:'Tops',price:720000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/w/s/ws04-green_main_1.jpg',
+   badge:'Mới',bc:'pb-new',stars:4,sold:670,
+   desc:'Soft everyday tee with a relaxed fit. Versatile for gym or casual wear.',
+   attrs:'Cotton blend · Green · XS-XL',color:'green',
+   sizes:['XS','S','M','L','XL'],noSize:[],
+   rec_anon:['WH01','WJ01','24-MB03','24-UG06'],rec_ident:['WH01','WJ01','24-MB03','24-UG06'],
+   bundle:['WH01','24-MB03','24-UG06'],bundle_note:'Tee + Hoodie + Backpack — your go-to gym outfit.'},
+  {id:'24-MB03',name:'Crown Summit Backpack',cat:'Bags',price:940000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/m/b/mb03-black-0.jpg',
+   badge:'Hot',bc:'pb-hot',stars:5,sold:2100,
+   desc:'Durable hiking backpack with multiple compartments. Fits 15" laptop.',
+   attrs:'Nylon · Black · 24L',color:'black',
+   sizes:[],noSize:[],
+   rec_anon:['MH01','MJ06','MS01','24-MG04'],rec_ident:['MH01','MJ06','MS01','24-MG04'],
+   bundle:['MH01','MP03','24-MG04'],bundle_note:'Backpack + Hoodie + Pant — the complete outdoor set.'},
+  {id:'24-MG04',name:'Aim Analog Watch',cat:'Watches',price:1100000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/m/g/mg04-bk-0.jpg',
+   badge:'Hot',bc:'pb-hot',stars:5,sold:1560,
+   desc:'Classic analog watch with sporty design. Water-resistant to 50m.',
+   attrs:'Stainless Steel · Black · Free size',color:'black',
+   sizes:[],noSize:[],
+   rec_anon:['MH01','MJ06','24-MB03','MS01'],rec_ident:['MH01','MJ06','24-MB03','MP03'],
+   bundle:['MH01','MP03','24-MB03'],bundle_note:'Watch + Hoodie + Pant + Backpack — fully equipped.'},
+  {id:'24-UG06',name:'Affirm Water Bottle',cat:'Fitness',price:175000,priceOld:0,
+   img:MAGENTO_URL+'/media/catalog/product/u/g/ug06-lb-0.jpg',
+   badge:'Mới',bc:'pb-new',stars:4,sold:890,
+   desc:'BPA-free water bottle with measurement markings. 32 oz capacity.',
+   attrs:'Tritan · Light Blue · 32oz',color:'light blue',
+   sizes:[],noSize:[],
+   rec_anon:['MS01','MSH07','MT07','24-MG04'],rec_ident:['MS01','MSH07','MT07','24-MG04'],
+   bundle:['MS01','MSH07','24-MG04'],bundle_note:'Water Bottle + Tee + Shorts — stay hydrated during training.'},
+];
+
+var PMAP={};
+PRODUCTS.forEach(function(p){PMAP[p.id]=p;});
+
+// ── State ──
+var curState='anon';
+var cartItems=[];
+var llmCache={};
+var curPDP=null;
+var HISTORY=['p6','p7','p8','p12']; // Minh Anh hay mua
+
+// ── Helpers ──
+var fmt=function(n){return n.toLocaleString('vi-VN')+'đ';};
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},2600);
+}
+function aiSVG(c){
+  return '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="'+(c||'#1A5C3A')+'" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>';
+}
+
+
+// ── Setup ──
+function selState(s){
+  curState=s;
+  document.getElementById('sc-anon').className='sc'+(s==='anon'?' sa':'');
+  document.getElementById('sc-ident').className='sc'+(s==='ident'?' si':'');
+}
+selState('anon');
+
+// ── Processing ──
+function startFlow(){
+  document.getElementById('screen-setup').style.display='none';
+  document.getElementById('screen-proc').classList.add('show');
+  window.scrollTo(0,0);
+  runProc();
+}
+
+function mkStep(id,lbl){return '<div class="proc-step" id="'+id+'"><div class="pdot">'+id.slice(-1)+'</div><span>'+lbl+'</span></div>';}
+
+function runProc(){
+  var isI=curState==='ident';
+  var rS=[
+    {id:'r1',l:'Widget kích hoạt · detect context'},
+    {id:'r2',l:'Xác định user: '+(isI?'Identified — Minh Anh':'Anonymous')},
+    {id:'r3',l:isI?'Load lịch sử + Top bán chạy':'Load Top bán chạy 30 ngày'},
+    {id:'r4',l:isI?'Tính Weighted Score (0.6/0.4)':'Tính Embedding Similarity'},
+    {id:'r5',l:'Render homepage + widget'},
+  ];
+  var bS=[
+    {id:'b1',l:'AI Bundle Suggester pre-load catalogue'},
+    {id:'b2',l:'LLM ready · chờ trigger ATC'},
+  ];
+  document.getElementById('proc-rec').innerHTML=rS.map(function(s){return mkStep(s.id,s.l);}).join('');
+  document.getElementById('proc-bundle').innerHTML=bS.map(function(s){return mkStep(s.id,s.l);}).join('');
+
+  var ids=rS.map(function(s){return s.id;});
+  var i=0;
+  function tick(){
+    if(i>0){var p=document.getElementById(ids[i-1]);p.classList.remove('running');p.classList.add('done');p.querySelector('.pdot').textContent='✓';}
+    if(i>=ids.length){
+      bS.forEach(function(s,j){setTimeout(function(){var el=document.getElementById(s.id);el.classList.add('done-p');el.querySelector('.pdot').textContent='✓';},j*300);});
+      document.getElementById('proc-bar').style.width='100%';
+      setTimeout(showHome,500);return;
+    }
+    var el=document.getElementById(ids[i]);el.classList.add('running');
+    document.getElementById('proc-bar').style.width=(((i+1)/ids.length)*100)+'%';
+    i++;setTimeout(tick,i===1?400:620);
+  }
+  tick();
+}
+
+// ══════════════════════════════════════════
+// HOMEPAGE
+// ══════════════════════════════════════════
+function showHome(){
+  document.getElementById('screen-proc').classList.remove('show');
+  document.getElementById('screen-result').classList.add('show');
+  window.scrollTo(0,0);
+  var b=document.getElementById('res-badge');
+  if(curState==='ident'){b.className='flow-badge fb-ident';b.innerHTML='<span class="fb-dot"></span>Identified · Minh Anh';}
+  else{b.className='flow-badge fb-anon';b.innerHTML='<span class="fb-dot"></span>Anonymous';}
+  document.getElementById('homepage-content').innerHTML=buildHomepage();
+}
+
+function buildHomepage(){
+  var isI=curState==='ident';
+  var heroImg=isI
+    ?'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=85'
+    :'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=85';
+
+  // Hero
+  var hero='<div class="hero-wrap" style="margin-bottom:16px">'+
+    '<img src="'+heroImg+'" alt="hero">'+
+    '<div class="hero-overlay" style="background:linear-gradient(135deg,'+(isI?'rgba(15,61,39,.85),rgba(26,92,58,.3)':'rgba(26,24,20,.72),rgba(45,41,32,.2)')+',transparent)">'+
+    '<div>'+
+    (isI?'<div style="font-size:8px;color:rgba(134,239,172,.8);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px">Gợi ý hôm nay · Minh Anh</div>':'<div style="font-size:8px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;border-left:2px solid rgba(255,255,255,.3);padding-left:8px">Bộ sưu tập hè 2025</div>')+
+    '<div style="font-family:var(--serif);font-size:28px;color:#fff;line-height:1.15;margin-bottom:10px">'+(isI?'Tiếp tục<br><em>phong cách của bạn</em>':'Nhẹ như gió,<br><em>bền với thời gian</em>')+'</div>'+
+    '<div style="display:inline-flex;padding:7px 16px;background:#fff;color:#1A1814;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer" onclick="toast(\'Đang khám phá...\')">Mua ngay</div>'+
+    '</div></div></div>';
+
+  // Greeting
+  var greet=isI?'<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--gl);border-radius:var(--r);border:.5px solid var(--gb);margin-bottom:14px">'+
+    '<div style="display:flex;align-items:center;gap:7px"><div style="width:24px;height:24px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff">M</div>'+
+    '<div><div style="font-size:11px;font-weight:600;color:var(--green)">Chào Minh Anh 👋</div><div style="font-size:9px;color:var(--gm)">AI đang cá nhân hoá · 8 đơn gần nhất</div></div></div>'+
+    '<div style="font-size:9px;color:var(--gm);cursor:pointer">Lịch sử →</div></div>':'';
+
+  // AI Rec Widget
+  var recProds;
+  if(!isI){
+    recProds=PRODUCTS.slice().sort(function(a,b){return b.sold-a.sold;}).slice(0,4);
+  } else {
+    var hP=PRODUCTS.filter(function(p){return HISTORY.indexOf(p.id)>-1;}).slice(0,2);
+    var tP=PRODUCTS.filter(function(p){return HISTORY.indexOf(p.id)===-1;}).sort(function(a,b){return b.sold-a.sold;}).slice(0,2);
+    recProds=[];var hi=0,ti=0;
+    while(hi<hP.length||ti<tP.length){if(hi<hP.length)recProds.push(hP[hi++]);if(ti<tP.length)recProds.push(tP[ti++]);}
+  }
+
+  // Dev note cho AI Rec homepage
+
+  var recTitle=isI
+    ?'<div class="sec-hd"><div class="sec-title">Dành riêng cho Minh Anh <span class="ai-badge">✦ AI Recommendation</span></div><span class="sec-all">Xem tất cả →</span></div>'
+    :'<div class="sec-hd"><div class="sec-title">Đang bán chạy nhất <span class="hot-badge">🔥 Top 30 ngày</span></div><span class="sec-all">Xem tất cả →</span></div>';
+
+  var recLegend=isI?'<div class="legend"><div class="ln-g"></div>Viền xanh = từ lịch sử của bạn · Không viền = Top bán chạy</div>':'';
+
+  var recCards=recProds.map(function(p,i){
+    var isH=isI&&HISTORY.indexOf(p.id)>-1;
+    var tag=isH?'<div class="rcard-tag ptag-g">✦ Hay mua: '+p.cat+'</div>'
+      :'<div class="rcard-tag ptag-hot">🔥 '+p.sold.toLocaleString('vi-VN')+' đã mua</div>';
+    return '<div class="rcard'+(isH?' hl':'')+'" style="animation-delay:'+(i*.06)+'s" onclick="openPDP(\''+p.id+'\')">'+
+      '<div class="rcard-img"><img src="'+p.img+'" loading="lazy"><div class="pbadge '+p.bc+'">'+p.badge+'</div></div>'+
+      '<div class="rcard-body"><div class="rcard-cat">'+p.cat+'</div><div class="rcard-name">'+p.name+'</div>'+
+      '<div class="rcard-price">'+fmt(p.price)+(p.priceOld?'<s>'+fmt(p.priceOld)+'</s>':'')+'</div>'+tag+'</div></div>';
+  }).join('');
+
+  var recWidget='<div class="rec-widget" style="margin-top:4px">'+
+    '<div class="wctx wctx-g" style="'+(isI?'background:var(--gl)':'')+'">'+
+    '<div class="wctx-dot">'+aiSVG()+'</div>'+
+    '<span>'+(isI?'AI Recommendation mix <strong style="color:var(--text)">lịch sử Minh Anh</strong> × 0.6 + Top bán chạy × 0.4':'AI Recommendation — <strong style="color:var(--text)">Top bán chạy 30 ngày</strong>')+'</span></div>'+
+    recTitle+recLegend+'<div class="rec-cards">'+recCards+'</div></div>';
+
+  // Catalog
+  var cats=['Tất cả','Hoodies','Jackets','Tops','Bottoms','Bags','Watches','Fitness'];
+  var chips=cats.map(function(c,i){return '<div class="cat-chip'+(i===0?' on':'')+'" onclick="filterCat(this,\''+c+'\')">'+c+'</div>';}).join('');
+
+  var allCards=PRODUCTS.map(function(p,i){return buildCatalogCard(p,i,isI);}).join('');
+
+  return hero+greet+recWidget+
+    '<div style="height:.5px;background:var(--border);margin:4px 0 14px"></div>'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
+      '<div style="font-size:13px;font-weight:600">Tất cả sản phẩm</div>'+
+      '<span style="font-size:10px;color:var(--muted)" id="catalog-count">'+PRODUCTS.length+' sản phẩm</span>'+
+    '</div>'+
+    '<div class="cat-row">'+chips+'</div>'+
+    '<div class="catalog-grid" id="catalog-grid">'+allCards+'</div>';
+}
+
+function buildCatalogCard(p,idx,isI){
+  var delay=(idx%4)*.05;
+  var inCart=cartItems.some(function(x){return x.id===p.id;});
+  var isH=isI&&HISTORY.indexOf(p.id)>-1;
+  var tag=isH?'<div class="pcard-tag ptag-g">✦ '+(['p6','p7','p8','p12'].indexOf(p.id)>-1?{p6:'Hay mua quần linen',p7:'Hay mua palazzo',p8:'Hay mua túi canvas',p12:'Hay mua culotte'}[p.id]:'Từ lịch sử')+'</div>'
+    :p.sold>600?'<div class="pcard-tag ptag-hot">🔥 '+p.sold.toLocaleString('vi-VN')+' đã mua</div>':'';
+  return '<div class="pcard'+(isH?' hl':'')+'" style="animation-delay:'+delay+'s">'+
+    '<div class="pcard-img" onclick="openPDP(\''+p.id+'\')"><img src="'+p.img+'" loading="lazy"><div class="pbadge '+p.bc+'">'+p.badge+'</div></div>'+
+    '<div class="pcard-body" onclick="openPDP(\''+p.id+'\')">'+
+    '<div class="pcard-cat">'+p.cat+'</div><div class="pcard-name">'+p.name+'</div>'+
+    '<div class="pcard-price">'+fmt(p.price)+(p.priceOld?'<s>'+fmt(p.priceOld)+'</s>':'')+'</div>'+
+    '<div class="pcard-stars">'+'★'.repeat(p.stars)+'☆'.repeat(5-p.stars)+'</div>'+tag+
+    '</div>'+
+    '<button class="pcard-add'+(inCart?' added':'')+'" id="cab-'+p.id+'" onclick="addFromHome(event,\''+p.id+'\')">'+
+    (inCart?'<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Đã thêm':'<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm vào giỏ')+
+    '</button></div>';
+}
+
+function filterCat(el,cat){
+  document.querySelectorAll('.cat-chip').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  var isI=curState==='ident';
+  var filtered=cat==='Tất cả'?PRODUCTS:PRODUCTS.filter(function(p){return p.cat===cat;});
+  var grid=document.getElementById('catalog-grid');
+  if(grid) grid.innerHTML=filtered.map(function(p,i){return buildCatalogCard(p,i,isI);}).join('');
+  var cnt=document.getElementById('catalog-count');
+  if(cnt) cnt.textContent=filtered.length+' sản phẩm';
+}
+
+function addFromHome(e,pid){
+  e.stopPropagation();
+  var p=PMAP[pid];
+  if(cartItems.some(function(x){return x.id===pid;})){toast(p.name+' đã có trong giỏ');return;}
+  cartItems.push({id:p.id,name:p.name,price:fmt(p.price),priceN:p.price,img:p.img,cat:p.cat,detail:'Từ trang chủ',bundle:false});
+  var btn=document.getElementById('cab-'+pid);
+  if(btn){btn.innerHTML='<svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.5"><path d="M20 6L9 17l-5-5"/></svg>Đã thêm';btn.classList.add('added');}
+  updateBadge();
+  toast('Đã thêm '+p.name);
+}
+
+// ══════════════════════════════════════════
+// PDP
+// ══════════════════════════════════════════
+function openPDP(pid){
+  var p=PMAP[pid]; if(!p) return;
+  curPDP=p;
+  document.getElementById('pdp-bc').innerHTML='Trang chủ / '+p.cat+' / <span>'+p.name+'</span>';
+  document.getElementById('pdp-user').style.display=curState==='ident'?'flex':'none';
+  document.getElementById('pdp-content').innerHTML=buildPDP(p);
+  document.getElementById('pdp-screen').classList.add('open');
+  document.getElementById('pdp-screen').scrollTop=0;
+  updateBadge();
+  setTimeout(function(){callPDPBundle(p);},50);
+}
+
+function closePDP(){
+  document.getElementById('pdp-screen').classList.remove('open');
+  curPDP=null;
+}
+
+function buildPDP(p){
+  var isI=curState==='ident';
+
+  // Info section
+  var sizes=p.sizes.map(function(s){return '<div class="sz'+(s==='M'?' on':'')+'" onclick="selSz(this)">'+s+'</div>';}).join('');
+  if(p.noSize.length) sizes+=p.noSize.map(function(s){return '<div class="sz no">'+s+'</div>';}).join('');
+
+  var info='<div class="pdp-layout">'+
+    '<div><div class="pdp-main-img"><img src="'+p.img+'"></div>'+
+    '<div class="pdp-thumbs">'+[0,1,2].map(function(){return '<div class="pdp-thumb"><img src="'+p.img+'"></div>';}).join('')+'</div></div>'+
+    '<div class="pdp-info">'+
+    '<div class="pdp-brand">ZARA COLLECTION</div>'+
+    '<div class="pdp-name">'+p.name+'</div>'+
+    '<div class="pdp-price">'+fmt(p.price)+(p.priceOld?'<s>'+fmt(p.priceOld)+'</s>':'')+'</div>'+
+    '<div class="pdp-div"></div>'+
+    (p.sizes.length?'<div class="pdp-sz-lbl">Chọn size</div><div class="szrow">'+sizes+'</div><div class="pdp-div"></div>':'')+
+    '<div class="pdp-attrs">'+p.attrs+'</div>'+
+    '<div class="pdp-desc">'+p.desc+'</div>'+
+    '<div style="display:flex;gap:7px"><button class="btn-cart" onclick="addToCart()">Thêm vào giỏ hàng</button>'+
+    '<button class="btn-wish" onclick="toast(\'Đã lưu ♡\')">♡</button></div>'+
+    '</div></div>';
+
+  // ── Dev note: Style Match PDP ──
+
+  // Rec cards
+  var recIds=isI?p.rec_ident:p.rec_anon;
+  var recCards=recIds.slice(0,4).map(function(rid,i){
+    var rp=PMAP[rid]; if(!rp) return '';
+    var isHL=isI&&(i===1||i===3);
+    var reason=['Cùng chất liệu','Dáng tương tự','Cùng danh mục','Thường mua kèm'][i];
+    if(isHL) reason='✦ Từ lịch sử của bạn';
+    return '<div class="rcard'+(isHL?' hl':'')+'" onclick="openPDP(\''+rid+'\')">'+
+      '<div class="rcard-img"><img src="'+rp.img+'" loading="lazy"><div class="pbadge '+rp.bc+'">'+rp.badge+'</div></div>'+
+      '<div class="rcard-body"><div class="rcard-cat">'+rp.cat+'</div><div class="rcard-name">'+rp.name+'</div>'+
+      '<div class="rcard-price">'+fmt(rp.price)+'</div>'+
+      '<div class="rcard-tag '+(isHL?'ptag-g':'ptag-g')+'">'+reason+'</div>'+
+      '</div></div>';
+  }).join('');
+
+  var recWidget='<div class="widget-sep"></div>'+
+    
+    '<div class="rec-widget" style="margin-top:4px">'+
+    '<div class="wctx '+(isI?'wctx-g':'')+'"><div class="wctx-dot">'+aiSVG()+'</div>'+
+    '<span>'+(isI?'AI Recommendation cá nhân hoá cho <strong style="color:var(--text)">Minh Anh</strong> — Embedding + lịch sử':'AI Recommendation gợi ý theo <strong style="color:var(--text)">'+p.name+'</strong> — Embedding Similarity')+'</span></div>'+
+    '<div class="sec-hd"><div class="sec-title">'+(isI?'Dành riêng cho bạn':'Sản phẩm tương tự')+' <span class="ai-badge">✦ AI Recommendation</span></div><span class="sec-all">Xem tất cả →</span></div>'+
+    (isI?'<div class="legend"><div class="ln-g"></div>Viền xanh = gợi ý từ lịch sử · Không viền = Embedding</div>':'')+
+    '<div class="rec-cards">'+recCards+'</div></div>';
+
+
+
+  // Bundle widget — loaded async via callPDPBundle
+  var bundleWidget='<div class="widget-sep" style="margin-top:14px"></div>'+
+    '<div class="rec-widget rec-widget-p" style="margin-top:4px" id="pdp-bundle-section">'+
+    '<div class="wctx wctx-p"><div class="wctx-dot">'+aiSVG('#7C3AED')+'</div>'+
+    '<span style="color:var(--purple)">AI đang phân tích <strong style="color:var(--text)">'+p.name+'</strong>...</span></div>'+
+    '<div class="cart-bundle-thinking"><div class="llm-spin"></div>Đang gợi ý sản phẩm phối hợp...</div>'+
+    '</div>';
+
+  return info+recWidget+bundleWidget;
+}
+
+function selSz(el){el.closest('.szrow').querySelectorAll('.sz').forEach(function(s){s.classList.remove('on');});el.classList.add('on');}
+
+function addToCart(){
+  if(!curPDP) return;
+  var p=curPDP;
+  var szEl=document.querySelector('.pdp-screen .sz.on');
+  var sz=szEl?szEl.textContent:'';
+  if(cartItems.some(function(x){return x.id===p.id;})){toast(p.name+' đã có trong giỏ');return;}
+  cartItems.push({id:p.id,name:p.name,price:fmt(p.price),priceN:p.price,img:p.img,cat:p.cat,
+    detail:fmt(p.price)+(sz?' · Size '+sz:''),bundle:false});
+  updateBadge();
+  toast('Đã thêm '+p.name+' vào giỏ hàng ✓');
+}
+
+// ══════════════════════════════════════════
+// CART
+// ══════════════════════════════════════════
+function updateBadge(){
+  var n=cartItems.length;
+  ['g-badge','pdp-badge'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    if(n===0){el.classList.remove('show');return;}
+    el.classList.add('show');el.textContent=n>9?'9+':n;
+  });
+  var icon=document.querySelector('.cart-nav-icon');
+  if(icon){icon.classList.remove('cart-bounce');void icon.offsetWidth;icon.classList.add('cart-bounce');}
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById('cart-screen').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  document.getElementById('cart-screen').classList.remove('open');
+  document.body.style.overflow='';
+}
+function removeItem(id){
+  cartItems=cartItems.filter(function(x){return x.id!==id;});
+  renderCart();updateBadge();
+}
+
+function renderCart(){
+  var cnt=document.getElementById('cart-cnt');
+  var body=document.getElementById('cart-body');
+  cnt.textContent=cartItems.length+' SP';
+  if(cartItems.length===0){
+    body.innerHTML='<div style="text-align:center;padding:48px 20px;color:var(--muted)">'+
+      '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1" style="display:block;margin:0 auto 10px"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>'+
+      '<div style="font-size:12px">Giỏ hàng trống</div></div>';
+    return;
+  }
+
+  var itemsHTML=cartItems.map(function(item){
+    return '<div class="cart-item">'+
+      '<div class="ci-img"><img src="'+item.img+'" style="width:100%;height:100%;object-fit:cover"></div>'+
+      '<div class="ci-info"><div class="ci-cat">'+item.cat+'</div><div class="ci-name">'+item.name+'</div>'+
+      '<div class="ci-detail">'+item.detail+'</div>'+
+      (item.bundle?'<div class="ci-ztag">✦ AI Bundle Suggester</div>':'')+
+      '</div>'+
+      '<div class="ci-price">'+item.price+'</div>'+
+      '<div class="ci-rm" onclick="removeItem(\''+item.id+'\')" title="Xoá">×</div>'+
+      '</div>';
+  }).join('');
+
+  var sub=cartItems.reduce(function(s,x){return s+x.priceN;},0);
+  var ship=sub>=500000?0:30000;
+  var total=sub+ship;
+  var shipNote=ship===0
+    ?'<div class="ship-note" style="color:var(--green)">✓ Miễn phí vận chuyển</div>'
+    :'<div class="ship-note" style="color:var(--muted)">Mua thêm <strong>'+fmt(500000-sub)+'</strong> để miễn phí ship</div>';
+
+  var summaryHTML='<div class="cart-sec">'+
+    '<div class="cart-summary-box">'+
+    '<div class="cs-row"><span>Tạm tính ('+cartItems.length+' SP)</span><span>'+fmt(sub)+'</span></div>'+
+    '<div class="cs-row"><span>Phí vận chuyển</span><span>'+(ship===0?'Miễn phí':fmt(ship))+'</span></div>'+
+    '<div class="cs-row total"><span>Tổng cộng</span><span>'+fmt(total)+'</span></div>'+
+    '<button class="checkout-btn" onclick="toast(\'Đang chuyển đến thanh toán...\')">Tiến hành thanh toán →</button>'+
+    shipNote+'</div></div>';
+
+
+  body.innerHTML='<div class="cart-sec"><div class="cart-sec-title">Sản phẩm đã chọn</div>'+itemsHTML+'</div>'+
+    summaryHTML+renderCartBundle();
+}
+
+// LLM Bundle cache & call
+var llmBundleCache={};
+
+function renderCartBundle(){
+  var mainItems=cartItems.filter(function(x){return !x.bundle;});
+  if(mainItems.length===0) return '';
+  var lastMain=mainItems[mainItems.length-1];
+  var prod=PMAP[lastMain.id]; if(!prod) return '';
+
+  if(llmBundleCache[prod.id]) return buildBundleHTML(prod,llmBundleCache[prod.id]);
+
+  setTimeout(function(){callLLMBundle(prod);},50);
+  return '<div class="cart-sec" id="cart-bundle-section">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'+
+      '<div style="font-size:11px;font-weight:600">Khách thường mua cùng</div>'+
+      '<span style="font-size:8px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--pl);color:var(--purple);border:.5px solid var(--pb)">✦ AI Bundle Suggester</span>'+
+    '</div>'+
+    '<div class="cart-bundle-thinking"><div class="llm-spin"></div>AI đang phân tích <strong style="margin:0 3px">'+prod.name+'</strong> · '+prod.cat+'...</div>'+
+    '</div>';
+}
+
+async function callLLMBundle(prod){
+  var API_URL='http://localhost:8002/suggest';
+  try{
+    var res=await fetch(API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({product_name:prod.name,category:prod.cat,sku:prod.id,color:prod.color||''})
+    });
+    var data=await res.json();
+    if(data.success&&data.suggestions&&data.suggestions.length>0){
+      llmBundleCache[prod.id]={suggestions:data.suggestions,note:data.message};
+    } else {
+      throw new Error('No suggestions');
+    }
+  }catch(e){
+    console.warn('API fallback:',e.message);
+    // fallback: dùng mock bundle data
+    var mockSuggestions=(prod.bundle||[]).slice(0,3).map(function(id){
+      var p=PMAP[id]; if(!p) return null;
+      return {sku:id,name:p.name,price:p.price/1000,image:p.img,url:'#',keyword:p.cat};
+    }).filter(Boolean);
+    llmBundleCache[prod.id]={suggestions:mockSuggestions,note:prod.bundle_note};
+  }
+  var sec=document.getElementById('cart-bundle-section');
+  if(sec) sec.outerHTML=buildBundleHTML(prod,llmBundleCache[prod.id]);
+}
+
+function buildBundleHTML(prod,data){
+  var suggestions=data.suggestions||[];
+  var cards=suggestions.slice(0,3).map(function(s){
+    var bid=s.sku;
+    var inCart=cartItems.some(function(x){return x.id===bid||x.id==='b-'+bid;});
+    var btn=inCart
+      ?'<button class="cbi-add added" disabled><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Đã thêm</button>'
+      :'<button class="cbi-add" onclick="addBundleItemFromAPI('+JSON.stringify(s)+')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm</button>';
+    var priceStr=typeof s.price==='number'?(s.price>1000?fmt(s.price):fmt(Math.round(s.price*25000/1000)*1000)):'';
+    return '<div class="cart-bundle-card">'+
+      '<div class="cbi-img"><img src="'+s.image+'" onerror="this.src=\'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=60\'" style="width:100%;height:100%;object-fit:cover"></div>'+
+      '<div class="cbi-info"><div class="cbi-cat">'+s.keyword+'</div><div class="cbi-name">'+s.name+'</div>'+
+      '<div class="cbi-price">'+priceStr+'</div>'+
+      '<div class="cbi-reason">✦ AI: phối với '+prod.name+'</div></div>'+
+      btn+'</div>';
+  }).join('');
+  return '<div class="cart-sec" id="cart-bundle-section">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">'+
+      '<div style="font-size:11px;font-weight:600">Khách thường mua cùng</div>'+
+      '<span style="font-size:8px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--pl);color:var(--purple);border:.5px solid var(--pb)">✦ AI Bundle Suggester</span>'+
+    '</div>'+
+    '<div style="font-size:9px;color:var(--muted);margin-bottom:9px;line-height:1.5">'+data.note+'</div>'+
+    '<div class="cart-bundle-list">'+cards+'</div>'+
+    '</div>';
+}
+
+function addBundleItemFromAPI(s){
+  var key='b-'+s.sku;
+  if(cartItems.some(function(x){return x.id===key;})){toast(s.name+' đã có trong giỏ');return;}
+  var priceN=typeof s.price==='number'?(s.price>1000?s.price:s.price*1000):0;
+  cartItems.push({id:key,name:s.name,price:fmt(priceN),priceN:priceN,img:s.image,cat:s.keyword,detail:'AI Bundle Suggester',bundle:true});
+  updateBadge();renderCart();
+  toast('Đã thêm '+s.name+' ✓');
+}
+function addBundleItem(bid){
+  var bp=PMAP[bid]; if(!bp) return;
+  var key='b-'+bid;
+  if(cartItems.some(function(x){return x.id===key;})){toast(bp.name+' đã có trong giỏ');return;}
+  cartItems.push({id:key,name:bp.name,price:fmt(bp.price),priceN:bp.price,img:bp.img,cat:bp.cat,detail:'AI Bundle Suggester',bundle:true});
+  updateBadge();renderCart();
+  toast('Đã thêm '+bp.name+' ✓');
+}
+
+async function callPDPBundle(prod){
+  var API_URL='http://localhost:8002/suggest';
+  try{
+    var res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({product_name:prod.name,category:prod.cat,sku:prod.id,color:prod.color||''})});
+    var data=await res.json();
+    if(data.success&&data.suggestions&&data.suggestions.length>0){
+      llmBundleCache[prod.id]={suggestions:data.suggestions,note:data.message};
+    } else { throw new Error('No suggestions'); }
+  }catch(e){
+    console.warn('PDP bundle fallback:',e.message);
+    var mock=(prod.bundle||[]).slice(0,3).map(function(id){
+      var p=PMAP[id]; if(!p) return null;
+      return {sku:id,name:p.name,price:p.price/1000,image:p.img,url:'#',keyword:p.cat};
+    }).filter(Boolean);
+    llmBundleCache[prod.id]={suggestions:mock,note:prod.bundle_note||''};
+  }
+  var sec=document.getElementById('pdp-bundle-section');
+  if(sec) sec.outerHTML=buildPDPBundleHTML(prod,llmBundleCache[prod.id]);
+}
+
+function buildPDPBundleHTML(prod,data){
+  var suggestions=data.suggestions||[];
+  var cards=suggestions.slice(0,3).map(function(s){
+    var priceStr=typeof s.price==='number'?(s.price>1000?fmt(s.price):fmt(Math.round(s.price*25000/1000)*1000)):'';
+    return '<div class="rcard hl-p" onclick="openPDP(\''+s.sku+'\')">'+
+      '<div class="rcard-img"><img src="'+s.image+'" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=60\'"></div>'+
+      '<div class="rcard-body"><div class="rcard-cat">'+s.keyword+'</div><div class="rcard-name">'+s.name+'</div>'+
+      '<div class="rcard-price">'+priceStr+'</div>'+
+      '<div class="rcard-tag ptag-p">AI: Phối hợp</div>'+
+      '</div></div>';
+  }).join('');
+  return '<div class="rec-widget rec-widget-p" style="margin-top:4px" id="pdp-bundle-section">'+
+    '<div class="wctx wctx-p"><div class="wctx-dot">'+aiSVG('#7C3AED')+'</div>'+
+    '<span style="color:var(--purple)">AI phân tích <strong style="color:var(--text)">'+prod.name+' · '+prod.cat+'</strong> — gợi ý phối hợp</span></div>'+
+    '<div class="sec-hd"><div class="sec-title">Gợi ý phối đồ <span class="bundle-badge">✦ AI Bundle Suggester</span></div></div>'+
+    '<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.5">'+data.note+'</div>'+
+    '<div class="rec-cards c3">'+cards+'</div>'+
+    '</div>';
+}
+
+function resetAll(){
+  document.getElementById('screen-result').classList.remove('show');
+  document.getElementById('screen-proc').classList.remove('show');
+  document.getElementById('screen-setup').style.display='';
+  cartItems=[];llmBundleCache={};
+  updateBadge();window.scrollTo(0,0);
+}
+
+</script>
+</body>
+</html>
